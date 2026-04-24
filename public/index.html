@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProposalAI — Client Proposal Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">ProposalAI</span>
+        </div>
+        <p class="header-tagline">Close deals with AI-powered proposals</p>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="container">
+
+        <!-- Form Card -->
+        <section class="card form-card">
+          <div class="card-header">
+            <h2 class="card-title">Project Details</h2>
+            <p class="card-subtitle">Fill in the details below and we'll generate a professional proposal in seconds.</p>
+          </div>
+
+          <form id="proposalForm" class="form">
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="clientName" class="label">Client Name</label>
+                <input
+                  type="text"
+                  id="clientName"
+                  name="clientName"
+                  class="input"
+                  placeholder="e.g. Acme Corp"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="projectType" class="label">Project Type</label>
+                <div class="select-wrapper">
+                  <select id="projectType" name="projectType" class="select" required>
+                    <option value="" disabled selected>Select a type...</option>
+                    <option value="Website">Website</option>
+                    <option value="Mobile App">Mobile App</option>
+                    <option value="Automation">Automation</option>
+                    <option value="AI Chatbot">AI Chatbot</option>
+                    <option value="Branding">Branding</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="select-arrow">▾</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="budgetRange" class="label">Budget Range</label>
+                <div class="select-wrapper">
+                  <select id="budgetRange" name="budgetRange" class="select" required>
+                    <option value="" disabled selected>Select a range...</option>
+                    <option value="$500-$1K">$500 – $1,000</option>
+                    <option value="$1K-$3K">$1,000 – $3,000</option>
+                    <option value="$3K-$5K">$3,000 – $5,000</option>
+                    <option value="$5K-$10K">$5,000 – $10,000</option>
+                    <option value="$10K+">$10,000+</option>
+                  </select>
+                  <span class="select-arrow">▾</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="timeline" class="label">Timeline</label>
+                <div class="select-wrapper">
+                  <select id="timeline" name="timeline" class="select" required>
+                    <option value="" disabled selected>Select a timeline...</option>
+                    <option value="1 week">1 Week</option>
+                    <option value="2 weeks">2 Weeks</option>
+                    <option value="1 month">1 Month</option>
+                    <option value="2 months">2 Months</option>
+                    <option value="3+ months">3+ Months</option>
+                  </select>
+                  <span class="select-arrow">▾</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="form-group full-width">
+              <label for="projectDescription" class="label">Project Description</label>
+              <textarea
+                id="projectDescription"
+                name="projectDescription"
+                class="textarea"
+                placeholder="Describe what the client needs in 2-3 sentences. E.g. The client needs a modern e-commerce website with product listings, a shopping cart, and Stripe payments. They want a clean minimalist design that reflects their luxury brand."
+                rows="4"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-generate" id="generateBtn">
+              <span class="btn-spinner"></span>
+              <span class="btn-icon">✦</span>
+              <span class="btn-text">Generate Proposal</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section" id="loadingSection" hidden>
+          <div class="loading-card">
+            <div class="spinner"></div>
+            <p class="loading-text">Crafting your proposal<span class="dots"></span></p>
+            <p class="loading-sub">Claude is writing a professional proposal tailored to your client.</p>
+          </div>
+        </section>
+
+        <!-- Result Card -->
+        <section class="card result-card" id="resultCard" hidden>
+          <div class="result-header">
+            <div class="result-meta" id="resultMeta"></div>
+            <div class="result-actions">
+              <button class="btn-action" id="copyBtn" title="Copy to Clipboard">
+                <span class="action-icon">⎘</span> Copy
+              </button>
+              <button class="btn-action btn-action--primary" id="downloadBtn" title="Download as PDF">
+                <span class="action-icon">↓</span> Download PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="proposal-content" id="proposalContent"></div>
+
+          <div class="result-footer">
+            <button class="btn-new" id="newProposalBtn">
+              ← Generate Another Proposal
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by <span class="accent">Claude</span> · ProposalAI</p>
+    </footer>
+
+  </div>
+
+  <!-- Copy toast -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
